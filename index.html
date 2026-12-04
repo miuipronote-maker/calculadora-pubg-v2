@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11130f">
+<meta name="description" content="Calculadora de sensibilidade para PUBG Mobile.">
+<title>Calculadora de Sensibilidade — PUBG Mobile</title>
+<style>
+:root{color-scheme:dark;--bg:#10120e;--line:#39412c;--text:#f1f2e8;--muted:#a4aa91;--accent:#e5bd27;--good:#a8d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252b1b 0,#10120e 55%) fixed;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(100%,760px);margin:auto;padding:max(22px,env(safe-area-inset-top)) 16px max(52px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:13px;margin:4px 0 22px}
+.logo{width:52px;height:52px;border:2px solid var(--accent);border-radius:15px;display:grid;place-items:center;color:var(--accent);font-size:26px;font-weight:900}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.05;margin:0;font-weight:900}.subtitle,.desc,.note{color:var(--muted)}
+.subtitle{margin:5px 0 0;font-size:13px}
+.card{background:linear-gradient(145deg,#20251a,#171a13);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 10px 30px #0003}
+.card h2{font-size:18px;margin:0 0 5px}.desc{font-size:12px;margin:0 0 14px}
+.field{margin:0 0 12px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 6px}
+input[type=text],select,textarea{width:100%;min-height:44px;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:#10130e;color:var(--text);font:inherit;outline:none}
+input:focus,select:focus,textarea:focus,button:focus-visible,summary:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.tab{background:#11140e;color:var(--muted);border:1px solid #303827}.tab[aria-selected=true]{background:var(--accent);color:#17190e;border-color:var(--accent)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+button{border:0;border-radius:11px;padding:13px 12px;font:inherit;font-weight:850;cursor:pointer;touch-action:manipulation}
+.primary{background:var(--accent);color:#17190e}.secondary{background:#303827;color:var(--text);border:1px solid #465038}
+.toggle{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;margin:4px 0 12px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#10130e}.toggle input{width:19px;height:19px;accent-color:var(--accent)}
+.toggle[hidden]{display:none}
+.res{display:grid;gap:6px}.r{display:flex;justify-content:space-between;align-items:center;background:#11140e;border-radius:9px;padding:10px 12px;border:1px solid transparent}
+.r b{color:var(--accent);font-size:18px}.r.lim{border-color:var(--accent)}.r i{font-style:normal;display:inline-block;width:16px;height:16px;line-height:14px;text-align:center;border:1px solid var(--muted);border-radius:50%;font-size:10px;margin-left:6px;cursor:help}
+.weapon{border:1px solid #333b29;border-radius:12px;margin:9px 0;overflow:hidden}
+.weapon summary{cursor:pointer;padding:12px 13px;font-weight:800;list-style:none;display:flex;justify-content:space-between}
+.weapon summary:after{content:"＋";color:var(--accent)}.weapon[open] summary:after{content:"−"}
+.weapon-content{padding:0 10px 12px}
+.note{font-size:12px;line-height:1.5}.warn{color:var(--accent);margin:8px 0}.warn:empty{display:none}
+#status{min-height:20px;color:var(--good);font-size:12px;margin:7px 0}#sharelink{font-size:12px;min-height:68px;resize:vertical}
+.hero{display:block;position:relative;height:192px;margin:0 0 22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000 center/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0a0c07f2 0,#0a0c07a6 34%,#0000 66%),radial-gradient(ellipse at 50% 45%,#0000 52%,#0008 100%)}
+.compass{position:absolute;top:0;left:0;right:0;height:32px;display:flex;justify-content:space-between;align-items:center;padding:0 12px 5px;font:600 9px/1 system-ui,sans-serif;color:#fffb;background:linear-gradient(#000d,#0000),repeating-linear-gradient(90deg,#fff6 0 1px,#0000 1px 12px) 0 100%/100% 5px no-repeat,repeating-linear-gradient(90deg,#fffd 0 1px,#0000 1px 60px) 0 100%/100% 9px no-repeat}
+.nick,.by span{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+.nick{font-size:17px;line-height:1;text-indent:.14em;text-shadow:0 0 10px #e5bd27aa,0 1px 2px #000;padding:4px 10px;border:1px solid #e5bd2799;border-radius:4px;background:#000b}
+.scope{position:absolute;left:50%;top:78px;width:88px;height:88px;transform:translate(-50%,-50%);opacity:.85;pointer-events:none;filter:drop-shadow(0 0 3px #000)}
+.hero-text{position:absolute;left:0;right:0;bottom:0;padding:0 14px 12px}
+.hero h1{font-size:clamp(18px,5.4vw,30px);line-height:1.1;text-shadow:0 2px 10px #000}
+.hero .subtitle{margin:4px 0 0;color:#d9deca;text-shadow:0 1px 6px #000}
+.by{margin-bottom:6px}.by span{font-size:15px;margin-left:4px}
+@media(min-width:600px){.hero{height:250px}.scope{top:48%;width:112px;height:112px}.hero h1{font-size:30px}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}
+@media(min-width:600px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero" style="background-image:url(banner.jpg)">
+<div class="compass"><span aria-hidden="true">300</span><span aria-hidden="true">330</span><b class="nick">乃丹尺丅</b><span aria-hidden="true">30</span><span aria-hidden="true">60</span></div>
+<svg class="scope" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><path d="M60 6v34M60 80v34M6 60h34M80 60h34" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/><circle cx="60" cy="60" r="2.8" fill="#ff3b30"/></svg>
+<div class="hero-text"><h1>Calculadora de Sensibilidade</h1><p class="subtitle">PUBG MOBILE • Converta sua sensibilidade</p></div>
+</header>
+
+<section class="card">
+<h2>Calculadora de Sensibilidade</h2>
+<p class="desc" id="tabDesc"></p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="field"><label for="origin">Arma de Origem</label><select id="origin"></select></div>
+<div class="field"><label for="dest">Arma de Destino</label><select id="dest"></select></div>
+<div class="field"><label for="scope">Tipo de Mira</label><select id="scope"></select></div>
+<div class="field"><label for="value">Valor da Sensibilidade</label><input id="value" type="text" inputmode="decimal" autocomplete="off"></div>
+<label class="toggle" id="accelWrap"><input type="checkbox" id="accel" checked> Aceleração de deslize horizontal</label>
+<button type="button" class="primary" id="calc" style="width:100%">Calcular</button>
+<div id="warn" class="note warn" role="status"></div>
+</section>
+
+<div id="results"></div>
+
+<section class="card"><h2>📤 Compartilhar</h2><p class="desc">Copie o resultado para mandar no WhatsApp ou no grupo do time.</p>
+<div class="btnrow"><button class="primary" id="copyText">Copiar resumo</button><button class="secondary" id="shareNative">Compartilhar...</button></div>
+<textarea id="sharelink" readonly placeholder="O resumo aparece aqui quando precisar copiar manualmente."></textarea>
+<div class="btnrow"><button class="secondary" id="reset" style="grid-column:1/-1">Limpar</button></div><div id="status" role="status"></div></section>
+<p class="note">Os valores partem de uma tabela de referência (M416, mira Ponto Vermelho, sensibilidade 50) e são escalados proporcionalmente. Sensibilidade é pessoal: use como ponto de partida e teste no treino.</p>
+<footer><div class="by">Criado por <span>乃丹尺丅</span></div>Projeto independente, não afiliado à Tencent ou Krafton.</footer>
+</main>
+<script>
+'use strict';
+const SCOPES=['3ª Pessoa sem mira','1ª Pessoa sem mira','Mira Ponto Vermelho','2x','3x','4x','6x','8x'];
+const HELP=['Câmera sem mirar, em 3ª pessoa','Câmera sem mirar, em 1ª pessoa'];
+const MAX=400;
+const TABS={
+ camera:{label:'Câmera',desc:'Sensibilidade ativa quando você arrasta o dedo enquanto NÃO ESTÁ ATIRANDO.',ph:'Ex: 45',accel:true,touch:true},
+ ads:{label:'Ao Mirar',desc:'Sensibilidade ativa quando você arrasta o dedo enquanto ESTÁ ATIRANDO.',ph:'Ex: 50',accel:true,touch:true,groups:'ADS'},
+ gyro:{label:'Giro',desc:'Sensibilidade ativa quando você move o aparelho enquanto NÃO ESTÁ ATIRANDO.',ph:'Ex: 300',accel:false,touch:false},
+ gyroAds:{label:'Giro ao Mirar',desc:'Sensibilidade ativa quando você move o aparelho enquanto ESTÁ ATIRANDO.',ph:'Ex: 300',accel:false,touch:false,groups:'GYRO'}
+};
+const WEAPONS=['M416','AKM','Groza','DP-28','SCAR-L','QBZ','Honey Badger','ACE32','FAMAS','M762','ASM Abakan','AUG','MK14','M249','MG3'];
+// Referência: entrada 50 na M416 (Ponto Vermelho). Ordem = SCOPES.
+const TOUCH_GENERAL={on:[157.7,146,50,36,28,21,15,11],off:[263,244]};
+const GYRO_GENERAL=[53.6,51.6,50,38.4,29.2,22.8,17,13];
+const GROUPS={
+ ADS:[
+  {name:'AUG',w:['AUG'],on:[176,167,66,44,36,26,18],off:[293,279]},
+  {name:'Honey Badger / ACE 32',w:['Honey Badger','ACE32'],on:[165,153,56,40,31,23,17],off:[276,256]},
+  {name:'AKM / DP-28 / Groza',w:['AKM','DP-28','Groza'],on:[157,146,56,38,30,22,16],off:[263,244]},
+  {name:'SCAR-L / QBZ / M249 RAMBO',w:['SCAR-L','QBZ','M249'],on:[155,143,48,34,27,20,14],off:[258,239]},
+  {name:'M762 / FAMAS / ASM Abakan',w:['M762','FAMAS','ASM Abakan'],on:[161,149,52,38,30,22,16],off:[269,249]},
+  {name:'MK14',w:['MK14'],on:[161,141,47,34,27,20,14,10],off:[268,236]}
+ ],
+ GYRO:[
+  {name:'AKM / DP-28 / Groza',w:['AKM','DP-28','Groza'],on:[56,54,52,39,30,24,19]},
+  {name:'SCAR-L',w:['SCAR-L'],on:[49,47,47,33,24,20,16]},
+  {name:'QBZ',w:['QBZ'],on:[47.5,45.5,44.5,33.6,25.5,21.8,16.4]},
+  {name:'Honey Badger / ACE 32',w:['Honey Badger','ACE32'],on:[55,54.6,54,41,31,27,19]},
+  {name:'FAMAS / M762 / ASM Abakan',w:['FAMAS','M762','ASM Abakan'],on:[52,50,49,37,28,22,17.6]},
+  {name:'AUG',w:['AUG'],on:[54,52,55.5,38,33.4,24,23]},
+  {name:'M249 RAMBO',w:['M249'],on:[46.5,44.7,44,33,25,22,16]},
+  {name:'MG3',w:['MG3'],on:[45,43,42,32,24,21,15]}
+ ]
+};
+function groupsOf(tab){return GROUPS[TABS[tab].groups]||[];}
+function groupOf(tab,weapon){return groupsOf(tab).find(g=>g.w.includes(weapon));}
+function applyAccel(row,off,tab,accel){const r=row.slice();if(TABS[tab].accel&&!accel&&off){r[0]=off[0];r[1]=off[1];}return r;}
+function generalRow(tab,accel){return TABS[tab].touch?applyAccel(TOUCH_GENERAL.on,TOUCH_GENERAL.off,tab,accel):GYRO_GENERAL.slice();}
+function weaponRow(tab,weapon,accel){const g=weapon==='M416'?null:groupOf(tab,weapon);return g?applyAccel(g.on,g.off,tab,accel):generalRow(tab,accel);}
+function scaleRow(row,f,tab){return row.map(x=>{const v=Math.round(x*f+1e-9);return {v:Math.max(1,Math.min(MAX,v)),lim:v<1||v>MAX};});}
+function compute(s){
+ const f=s.value/weaponRow(s.tab,s.origin,s.accel)[s.scope];
+ const out={general:scaleRow(generalRow(s.tab,s.accel),f,s.tab),groups:[],note:''};
+ const gs=groupsOf(s.tab);
+ if(!gs.length){if(s.dest!=='M416')out.note='Sensibilidade personalizada para todas as armas está disponível na sensibilidade ao mirar.';return out;}
+ const list=s.dest==='all'?gs:gs.filter(g=>g.w.includes(s.dest));
+ out.groups=list.map(g=>({name:g.name,rows:scaleRow(applyAccel(g.on,g.off,s.tab,s.accel),f,s.tab)}));
+ if(s.dest!=='all'&&s.dest!=='M416'&&!out.groups.length)out.note='Sem tabela própria para esta arma nesta aba: use a Sensi Geral.';
+ if(s.dest!=='all'&&s.dest!=='M416'&&out.groups.length)out.general=null;
+ return out;
+}
+const $=id=>document.getElementById(id);
+const say=m=>{$('status').textContent=m;};
+let tab='camera',last=null;
+function opts(sel,arr){sel.innerHTML=arr.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');}
+opts($('origin'),WEAPONS.map(w=>[w,w]));
+opts($('dest'),[['all','Todas as Armas'],...WEAPONS.map(w=>[w,w])]);
+opts($('scope'),SCOPES.map((s,i)=>[i,s]));
+$('scope').value=2;
+$('tabs').innerHTML=Object.keys(TABS).map(k=>`<button type="button" class="tab" role="tab" data-tab="${k}">${TABS[k].label}</button>`).join('');
+function setTab(k,clear){
+ tab=k;const t=TABS[k];
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k));
+ $('tabDesc').textContent=t.desc;$('value').placeholder=t.ph;$('accelWrap').hidden=!t.accel;
+ if(clear){$('value').value='';$('results').innerHTML='';$('warn').textContent='';last=null;}
+}
+function readState(){return {tab,origin:$('origin').value,dest:$('dest').value,scope:+$('scope').value,value:parseFloat(String($('value').value).replace(',','.')),accel:$('accel').checked};}
+function rows(arr,withHelp){return `<div class="res">${arr.map((c,i)=>`<div class="r${c.lim?' lim':''}"><span>${SCOPES[i]}${withHelp&&i<2?`<i title="${HELP[i]}">?</i>`:''}</span><b>${c.v}</b></div>`).join('')}</div>`;}
+function render(s,out){
+ let h='';
+ if(out.general)h+=`<section class="card"><h2>Sensi Geral (M416)</h2>${rows(out.general,true)}</section>`;
+ if(out.groups.length)h+=`<section class="card"><h2>Armas com Sensi Personalizadas</h2>${out.groups.map(g=>`<details class="weapon" open><summary>${g.name}</summary><div class="weapon-content">${rows(g.rows,true)}</div></details>`).join('')}</section>`;
+ if(out.note)h+=`<p class="note">${out.note}</p>`;
+ $('results').innerHTML=h;
+ const lim=[out.general,...out.groups.map(g=>g.rows)].filter(Boolean).flat().filter(c=>c.lim).length;
+ $('warn').textContent=lim?`⚠ ${lim} valor(es) fora do limite de 1–${MAX}% foram ajustados. Reduza a sensibilidade de entrada.`:'';
+}
+function calc(){
+ const s=readState();
+ if(!(s.value>0)){$('warn').textContent='Digite um valor de sensibilidade maior que zero.';$('results').innerHTML='';last=null;return;}
+ if(!Number.isFinite(weaponRow(s.tab,s.origin,s.accel)[s.scope])){$('warn').textContent='A arma de origem não tem valor de referência para essa mira. Escolha outra mira ou outra arma de origem.';$('results').innerHTML='';last=null;return;}const out=compute(s);last={s,out};render(s,out);save();
+}
+function save(){try{localStorage.setItem('pubg-sens-calc-v2',JSON.stringify({...readState(),value:$('value').value}));}catch(e){}}
+function fill(d){
+ if(!TABS[d.tab])return false;setTab(d.tab,true);
+ if(WEAPONS.includes(d.origin))$('origin').value=d.origin;
+ if(d.dest==='all'||WEAPONS.includes(d.dest))$('dest').value=d.dest;
+ if(d.scope>=0&&d.scope<8)$('scope').value=d.scope;
+ $('accel').checked=!!d.accel;$('value').value=d.value||'';return true;
+}
+function summary(){
+ if(!last)return '';const {s,out}=last,L=r=>r.map((c,i)=>`${SCOPES[i]}: ${c.v}`).join(' | ');
+ let t=`*CALCULADORA DE SENSIBILIDADE — PUBG MOBILE*\n${TABS[s.tab].label} | ${s.origin} → ${s.dest==='all'?'Todas as Armas':s.dest} | ${SCOPES[s.scope]} = ${s.value}`;
+ if(TABS[s.tab].accel)t+=` | Aceleração: ${s.accel?'ligada':'desligada'}`;
+ if(out.general)t+=`\n\n*Sensi Geral (M416)*\n${L(out.general)}`;
+ out.groups.forEach(g=>{t+=`\n\n*${g.name}*\n${L(g.rows)}`;});
+ return t;
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){setTab(b.dataset.tab,true);save();}});
+$('calc').onclick=calc;
+$('value').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();calc();}});
+['origin','dest','scope','accel'].forEach(id=>$(id).addEventListener('change',()=>{save();if(readState().value>0)calc();}));
+$('copyText').onclick=async()=>{const t=summary();if(!t){say('Calcule primeiro.');return;}try{await navigator.clipboard.writeText(t);say('Resumo copiado.');}catch(e){$('sharelink').value=t;$('sharelink').select();say('Selecione e copie o resumo.');}};
+$('shareNative').onclick=async()=>{const t=summary();if(!t){say('Calcule primeiro.');return;}if(navigator.share){try{await navigator.share({title:'Calculadora de Sensibilidade',text:t});return;}catch(e){if(e&&e.name==='AbortError')return;}}$('copyText').click();};
+$('reset').onclick=()=>{fill({tab:'camera',origin:'M416',dest:'all',scope:2,value:'',accel:true});$('sharelink').value='';save();say('Calculadora limpa.');};
+try{
+ const sv=localStorage.getItem('pubg-sens-calc-v2');
+ if(sv&&fill(JSON.parse(sv))){if(readState().value>0)calc();}else setTab('camera',true);
+}catch(e){setTab('camera',true);}
+if(!document.querySelector('.tab[aria-selected=true]'))setTab('camera',true);
+</script>
+</body>
+</html>
